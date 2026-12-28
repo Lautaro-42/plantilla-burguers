@@ -1,0 +1,1729 @@
+/* ==========================================================================
+   COMPONENTES — piezas reutilizables
+   Nomenclatura BEM: .bloque, .bloque__elemento, .bloque--variante
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BOTONES
+   ========================================================================== */
+.btn {
+  --btn-fondo: transparent;
+  --btn-texto: var(--color-texto);
+  --btn-borde: var(--color-linea-fuerte);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 3rem;                  /* 48 px: cómodo para el dedo */
+  padding: 0 var(--esp-5);
+  border: 1px solid var(--btn-borde);
+  border-radius: var(--radio-md);
+  background: var(--btn-fondo);
+  color: var(--btn-texto);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-rapida) var(--ease-salida),
+    border-color var(--dur-rapida) var(--ease-salida),
+    color var(--dur-rapida) var(--ease-salida),
+    transform var(--dur-rapida) var(--ease-salida);
+}
+
+.btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  transition: transform var(--dur-media) var(--ease-salida);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+    --btn-borde: var(--color-texto);
+  }
+
+  .btn:hover .btn__flecha {
+    transform: translateX(3px);
+  }
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Variante principal: el color de acento */
+.btn--acento {
+  --btn-fondo: var(--color-acento);
+  --btn-texto: var(--color-sobre-acento);
+  --btn-borde: var(--color-acento);
+}
+
+@media (hover: hover) {
+  .btn--acento:hover {
+    --btn-fondo: var(--color-acento-hover);
+    --btn-borde: var(--color-acento-hover);
+  }
+}
+
+/* Variante clara (sobre fondos de acento) */
+.btn--oscuro {
+  --btn-fondo: var(--color-fondo);
+  --btn-texto: var(--color-texto);
+  --btn-borde: var(--color-fondo);
+}
+
+@media (hover: hover) {
+  .btn--oscuro:hover {
+    --btn-fondo: var(--color-superficie);
+    --btn-borde: var(--color-superficie);
+  }
+}
+
+.btn--sm {
+  min-height: 2.5rem;
+  padding: 0 var(--esp-4);
+}
+
+.btn--bloque {
+  width: 100%;
+}
+
+/* Estado "¡agregado!" después de sumar al carrito */
+.btn.es-agregado {
+  --btn-fondo: var(--color-texto);
+  --btn-texto: var(--color-fondo);
+  --btn-borde: var(--color-texto);
+}
+
+/* Botón redondo solo con ícono (+, cerrar, etc.) */
+.btn-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radio-pill);
+  border: 1px solid var(--color-linea-fuerte);
+  color: var(--color-texto);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-rapida) var(--ease-salida),
+    border-color var(--dur-rapida) var(--ease-salida),
+    color var(--dur-rapida) var(--ease-salida),
+    transform var(--dur-rapida) var(--ease-salida);
+}
+
+.btn-icono svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (hover: hover) {
+  .btn-icono:hover {
+    border-color: var(--color-texto);
+    background: color-mix(in srgb, var(--color-texto) 8%, transparent);
+  }
+}
+
+.btn-icono:active {
+  transform: scale(0.92);
+}
+
+.btn-icono--acento {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+@media (hover: hover) {
+  .btn-icono--acento:hover {
+    background: var(--color-acento-hover);
+    border-color: var(--color-acento-hover);
+  }
+}
+
+.btn-icono.es-agregado {
+  background: var(--color-texto);
+  border-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+/* Link de texto con subrayado animado */
+.link {
+  position: relative;
+  font-weight: var(--peso-medio);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--dur-media) var(--ease-salida), color var(--dur-rapida);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-acento);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* ==========================================================================
+   2. HEADER
+   ========================================================================== */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  height: var(--alto-header);
+  transition:
+    background-color var(--dur-media) var(--ease-salida),
+    border-color var(--dur-media) var(--ease-salida),
+    transform var(--dur-lenta) var(--ease-salida);
+  border-bottom: 1px solid transparent;
+}
+
+/* Cuando el usuario scrollea, el header toma fondo sólido */
+.header.es-solido {
+  background: color-mix(in srgb, var(--color-fondo) 94%, transparent);
+  border-bottom-color: var(--color-linea);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  height: 100%;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  margin-right: auto;
+  border-radius: var(--radio-sm);
+}
+
+.logo {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.logo__punto {
+  color: var(--color-acento);
+}
+
+.logo-img {
+  height: 2.25rem;
+  width: auto;
+}
+
+.header__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Botón del carrito en el header */
+.header__carrito {
+  position: relative;
+}
+
+.contador {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radio-pill);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-size: 0.6875rem;
+  font-weight: var(--peso-fuerte);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: scale(0);
+  transition: transform var(--dur-media) var(--ease-salida);
+}
+
+.contador.tiene-items {
+  transform: scale(1);
+}
+
+/* Botón hamburguesa (dos líneas que se cruzan) */
+.btn-nav__lineas {
+  position: relative;
+  width: 1.125rem;
+  height: 0.625rem;
+}
+
+.btn-nav__lineas::before,
+.btn-nav__lineas::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-media) var(--ease-salida), top var(--dur-media) var(--ease-salida);
+}
+
+.btn-nav__lineas::before {
+  top: 0;
+}
+
+.btn-nav__lineas::after {
+  top: calc(100% - 1.5px);
+}
+
+[aria-expanded="true"] .btn-nav__lineas::before {
+  top: calc(50% - 0.75px);
+  transform: rotate(45deg);
+}
+
+[aria-expanded="true"] .btn-nav__lineas::after {
+  top: calc(50% - 0.75px);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Navegación ---------- */
+.nav__lista {
+  display: flex;
+  gap: var(--esp-5);
+}
+
+.nav__link {
+  position: relative;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-medio);
+  padding-block: var(--esp-2);
+  transition: color var(--dur-rapida);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-media) var(--ease-salida);
+}
+
+@media (hover: hover) {
+  .nav__link:hover {
+    color: var(--color-texto);
+  }
+
+  .nav__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Mobile y tablet: la nav es un panel que baja desde arriba */
+@media (max-width: 1023px) {
+  .nav {
+    position: fixed;
+    inset: var(--alto-header) 0 auto 0;
+    z-index: -1;
+    padding: var(--esp-5) var(--margen-lateral) var(--esp-7);
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-linea);
+    transform: translateY(-110%);
+    visibility: hidden;
+    transition:
+      transform var(--dur-lenta) var(--ease-salida),
+      visibility 0s linear var(--dur-lenta);
+  }
+
+  .nav.esta-abierta {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform var(--dur-lenta) var(--ease-salida), visibility 0s;
+  }
+
+  .nav__lista {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: var(--esp-4);
+    border-bottom: 1px solid var(--color-linea);
+    font-family: var(--fuente-display);
+    font-weight: var(--peso-display);
+    font-stretch: 75%;
+    font-variation-settings: "wdth" 75;
+    font-size: var(--texto-2xl);
+    color: var(--color-texto);
+    line-height: 1;
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__link::before {
+    content: attr(data-num);
+    order: 2;
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-medio);
+    color: var(--color-texto-suave);
+    letter-spacing: 0.1em;
+  }
+
+  /* Velo detrás del panel */
+  .nav-velo {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) - 1);
+    background: var(--color-velo);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-media), visibility 0s linear var(--dur-media);
+  }
+
+  .nav-velo.esta-visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur-media), visibility 0s;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__inner {
+    gap: var(--esp-6);
+  }
+
+  .header__logo {
+    margin-right: 0;
+  }
+
+  .nav {
+    margin-right: auto;
+  }
+
+  .btn-nav,
+  .nav-velo {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   3. INDICADOR "ABIERTO / CERRADO"
+   ========================================================================== */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-pill);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-medio);
+  white-space: nowrap;
+}
+
+.estado__punto {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-cerrado);
+}
+
+.estado.es-abierto .estado__punto {
+  background: var(--color-abierto);
+}
+
+/* El latido del punto verde: sutil, solo cuando está abierto */
+.estado.es-abierto .estado__punto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-abierto);
+  animation: latido 2.4s var(--ease-salida) infinite;
+}
+
+@keyframes latido {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.estado__fuerte {
+  color: var(--color-texto);
+  font-weight: var(--peso-fuerte);
+}
+
+/* En pantallas muy chicas mostramos solo "Abierto"/"Cerrado" */
+@media (max-width: 400px) {
+  .estado__detalle {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   4. CARD DE PLATO (una sola plantilla, dos variantes)
+   ========================================================================== */
+.plato {
+  position: relative;
+  display: grid;
+  color: var(--color-texto);
+}
+
+.plato__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border-radius: var(--radio-md);
+}
+
+.plato__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-salida);
+}
+
+.plato__nombre {
+  font-size: var(--texto-xl);
+}
+
+.plato__desc {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  line-height: 1.5;
+}
+
+.plato__precio {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
+}
+
+.plato__etiqueta {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radio-sm);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-size: 0.6875rem;
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Toda la card es clickeable: el botón "estira" su área sobre la card */
+.plato__accion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.plato__accion {
+  position: static;
+}
+
+.plato__accion-visual {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .plato:hover .plato__media img {
+    transform: scale(1.045);
+  }
+
+  .plato:hover .plato__nombre {
+    color: var(--color-acento);
+  }
+}
+
+.plato__nombre {
+  transition: color var(--dur-rapida);
+}
+
+/* ---------- Variante destacada (foto grande) ---------- */
+.plato--destacado {
+  gap: var(--esp-4);
+  align-content: start;
+}
+
+.plato--destacado .plato__media {
+  aspect-ratio: 4 / 3;
+}
+
+.plato--destacado .plato__etiqueta {
+  position: absolute;
+  top: var(--esp-3);
+  left: var(--esp-3);
+}
+
+.plato--destacado .plato__cuerpo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.plato--destacado .plato__nombre {
+  font-size: var(--texto-2xl);
+}
+
+.plato--destacado .plato__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-top: var(--esp-2);
+}
+
+.plato--destacado .plato__precio {
+  font-size: var(--texto-xl);
+}
+
+/* ---------- Variante fila (lista compacta) ---------- */
+.plato--fila {
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: var(--esp-4);
+  padding-block: var(--esp-4);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.plato--fila .plato__media {
+  aspect-ratio: 1;
+  border-radius: var(--radio-sm);
+}
+
+.plato--fila .plato__cuerpo {
+  display: grid;
+  gap: var(--esp-1);
+  min-width: 0;
+}
+
+.plato--fila .plato__titulo-fila {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--esp-1) var(--esp-2);
+}
+
+.plato--fila .plato__nombre {
+  font-size: var(--texto-lg);
+  font-family: var(--fuente-texto);
+  font-weight: var(--peso-fuerte);
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.plato--fila .plato__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.plato--fila .plato__precio {
+  font-size: var(--texto-base);
+  margin-top: var(--esp-1);
+}
+
+@media (min-width: 768px) {
+  .plato--fila {
+    grid-template-columns: 6.5rem 1fr auto;
+  }
+}
+
+/* ==========================================================================
+   5. MODAL DE PLATO y DRAWER DEL CARRITO (los dos usan <dialog>)
+   ========================================================================== */
+.dialogo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--color-texto);
+  overscroll-behavior: contain;
+}
+
+.dialogo::backdrop {
+  background: var(--color-velo);
+  opacity: 0;
+  transition: opacity var(--dur-media) var(--ease-salida);
+}
+
+.dialogo.esta-visible::backdrop {
+  opacity: 1;
+}
+
+.dialogo__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-superficie);
+  overflow: hidden;
+  transition: transform var(--dur-lenta) var(--ease-salida), opacity var(--dur-media) var(--ease-salida);
+}
+
+.dialogo__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-4) var(--esp-5);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.dialogo__titulo-chico {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  line-height: 1.2;
+}
+
+.dialogo__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dialogo__pie {
+  padding: var(--esp-4) var(--esp-5) calc(var(--esp-4) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linea);
+  background: var(--color-superficie);
+}
+
+/* ---------- Modal de plato: hoja inferior en mobile, centrado en desktop ---------- */
+.modal-plato {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: auto;
+}
+
+.modal-plato .dialogo__panel {
+  max-height: 92dvh;
+  border-radius: var(--radio-lg) var(--radio-lg) 0 0;
+  transform: translateY(100%);
+}
+
+.modal-plato.esta-visible .dialogo__panel {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .modal-plato {
+    inset: 0;
+    margin: auto;
+    width: min(44rem, calc(100% - 3rem));
+    height: fit-content;
+  }
+
+  .modal-plato .dialogo__panel {
+    max-height: min(52rem, calc(100dvh - 4rem));
+    border-radius: var(--radio-lg);
+    transform: translateY(24px);
+    opacity: 0;
+  }
+
+  .modal-plato.esta-visible .dialogo__panel {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-plato__cerrar {
+  position: absolute;
+  top: var(--esp-3);
+  right: var(--esp-3);
+  z-index: 2;
+  background: color-mix(in srgb, var(--color-fondo) 70%, transparent);
+  border-color: transparent;
+}
+
+.modal-plato__media {
+  aspect-ratio: 16 / 10;
+  background: var(--color-fondo);
+}
+
+.modal-plato__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-plato__info {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-5) var(--esp-5) var(--esp-3);
+}
+
+.modal-plato__nombre {
+  font-size: var(--texto-2xl);
+}
+
+.modal-plato__desc {
+  color: var(--color-texto-medio);
+  font-size: var(--texto-sm);
+}
+
+.modal-plato__precio-base {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.modal-plato__pie {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.modal-plato__pie .btn {
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* ---------- Grupo de opciones (radios y checkboxes) ---------- */
+.grupo {
+  padding: var(--esp-4) var(--esp-5);
+  border: 0;
+  box-shadow: inset 0 1px 0 var(--color-linea); /* línea arriba sin pelearse con el <legend> */
+  min-width: 0;
+}
+
+.grupo--plano {
+  box-shadow: none;
+}
+
+/* float + width: evita la posición rara que el navegador le da al <legend> */
+.grupo__leyenda {
+  float: left;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  width: 100%;
+  margin-bottom: var(--esp-3);
+  padding: 0;
+  font-weight: var(--peso-fuerte);
+}
+
+.grupo__ayuda {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.grupo__ayuda--requerido {
+  color: var(--color-acento);
+}
+
+.grupo__opciones {
+  clear: both;
+  display: grid;
+  gap: var(--esp-2);
+}
+
+/* Cada opción es un label grande y clickeable */
+.opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 3rem;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--dur-rapida), background-color var(--dur-rapida);
+}
+
+@media (hover: hover) {
+  .opcion:hover {
+    border-color: var(--color-linea-fuerte);
+  }
+}
+
+.opcion__input {
+  /* el input real queda invisible pero accesible: dibujamos el nuestro */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.opcion__marca {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  color: var(--color-sobre-acento);
+  transition: background-color var(--dur-rapida), border-color var(--dur-rapida);
+}
+
+.opcion__input[type="radio"] + .opcion__marca {
+  border-radius: 50%;
+}
+
+.opcion__marca svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--dur-rapida), transform var(--dur-media) var(--ease-salida);
+}
+
+.opcion__input:checked + .opcion__marca {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.opcion__input:checked + .opcion__marca svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.opcion:has(.opcion__input:checked) {
+  border-color: var(--color-acento);
+  background: color-mix(in srgb, var(--color-acento) 8%, transparent);
+}
+
+.opcion:has(.opcion__input:focus-visible) {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.opcion:has(.opcion__input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.opcion__nombre {
+  flex: 1;
+  font-size: var(--texto-sm);
+}
+
+.opcion__precio {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Opciones en fila (chips): delivery/retiro, medios de pago */
+.grupo__opciones--chips {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+}
+
+.opcion__sub {
+  display: block;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* ==========================================================================
+   6. CAMPOS DE FORMULARIO
+   ========================================================================== */
+.campo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.campo__label {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+}
+
+.campo__opcional {
+  font-weight: var(--peso-texto);
+  color: var(--color-texto-suave);
+}
+
+.campo__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-size: 1rem; /* 16 px: evita que iPhone haga zoom al tocar */
+  transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
+}
+
+.campo__input::placeholder {
+  color: var(--color-texto-suave);
+}
+
+.campo__input:hover {
+  border-color: var(--color-texto-suave);
+}
+
+.campo__input:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-acento) 25%, transparent);
+}
+
+textarea.campo__input {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+select.campo__input {
+  appearance: none;
+  padding-right: var(--esp-7);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c8279' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.125rem;
+}
+
+.campo__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.campo__error {
+  font-size: var(--texto-xs);
+  color: var(--color-error);
+}
+
+.campo__ayuda {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Prefijo "$" dentro de un input */
+.campo__con-prefijo {
+  position: relative;
+}
+
+.campo__con-prefijo .campo__input {
+  padding-left: 2rem;
+}
+
+.campo__prefijo {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-texto-suave);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   7. SELECTOR DE CANTIDAD (– 1 +)
+   ========================================================================== */
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  height: 3rem;
+}
+
+.cantidad__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 100%;
+  color: var(--color-texto);
+  border-radius: var(--radio-md);
+  transition: background-color var(--dur-rapida), color var(--dur-rapida);
+}
+
+.cantidad__btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (hover: hover) {
+  .cantidad__btn:hover {
+    background: color-mix(in srgb, var(--color-texto) 8%, transparent);
+  }
+}
+
+.cantidad__btn:active {
+  background: color-mix(in srgb, var(--color-texto) 14%, transparent);
+}
+
+.cantidad__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: none;
+}
+
+.cantidad__valor {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: var(--peso-fuerte);
+  font-variant-numeric: tabular-nums;
+}
+
+.cantidad--chica {
+  height: 2.25rem;
+}
+
+.cantidad--chica .cantidad__btn {
+  width: 2.25rem;
+}
+
+/* ==========================================================================
+   8. DRAWER DEL CARRITO + TICKET DE COCINA ("la comanda")
+   ========================================================================== */
+.drawer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.drawer .dialogo__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-fondo);
+  transform: translateY(100%);
+}
+
+.drawer.esta-visible .dialogo__panel {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .drawer .dialogo__panel {
+    left: auto;
+    width: min(30rem, 100%);
+    border-left: 1px solid var(--color-linea);
+    transform: translateX(100%);
+  }
+
+  .drawer.esta-visible .dialogo__panel {
+    transform: translateX(0);
+  }
+}
+
+/* Pasos del pedido: 1 Pedido · 2 Entrega · 3 Pago */
+.pasos-pedido {
+  display: flex;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-5);
+  border-bottom: 1px solid var(--color-linea);
+  counter-reset: paso;
+}
+
+.pasos-pedido__item {
+  flex: 1;
+  display: grid;
+  gap: var(--esp-2);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-suave);
+  letter-spacing: 0.04em;
+}
+
+.pasos-pedido__item::before {
+  content: "";
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-linea-fuerte);
+  transition: background-color var(--dur-media);
+}
+
+.pasos-pedido__item.es-actual,
+.pasos-pedido__item.es-hecho {
+  color: var(--color-texto);
+}
+
+.pasos-pedido__item.es-actual::before,
+.pasos-pedido__item.es-hecho::before {
+  background: var(--color-acento);
+}
+
+.drawer__paso {
+  padding: var(--esp-5);
+  display: grid;
+  gap: var(--esp-5);
+  align-content: start;
+}
+
+.drawer__paso[hidden] {
+  display: none;
+}
+
+.drawer__pie-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.drawer__pie-fila .btn--acento {
+  flex: 1;
+  min-width: 0;
+}
+
+/* "Volver": cuadrado con solo la flecha, para dejarle lugar al botón principal */
+.drawer__volver {
+  width: 3rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.drawer__resumen-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--esp-3);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-medio);
+}
+
+.drawer__resumen-total strong {
+  font-size: var(--texto-lg);
+  color: var(--color-texto);
+}
+
+.drawer__aviso {
+  margin-bottom: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-md);
+  border: 1px dashed var(--color-linea-fuerte);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-medio);
+}
+
+.drawer__aviso[hidden] {
+  display: none;
+}
+
+/* ---------- El ticket de papel ---------- */
+.ticket {
+  --diente: 8px; /* tamaño del troquelado */
+  position: relative;
+  padding: calc(var(--esp-5) + var(--diente)) var(--esp-5);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.45));
+  /* Borde troquelado arriba y abajo, hecho con máscaras */
+  -webkit-mask:
+    radial-gradient(circle var(--diente) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--diente) * 2.4) 51% repeat-x,
+    radial-gradient(circle var(--diente) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--diente) * 2.4) 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--diente) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--diente) * 2.4) 51% repeat-x,
+    radial-gradient(circle var(--diente) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--diente) * 2.4) 51% repeat-x;
+}
+
+.ticket__encabezado {
+  display: grid;
+  gap: var(--esp-1);
+  padding-bottom: var(--esp-4);
+  margin-bottom: var(--esp-2);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--color-tinta) 35%, transparent);
+  text-align: center;
+}
+
+.ticket__local {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-xl);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ticket__meta {
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticket__lista {
+  display: grid;
+}
+
+.ticket__item {
+  display: grid;
+  gap: var(--esp-2);
+  padding-block: var(--esp-4);
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-tinta) 22%, transparent);
+}
+
+.ticket__item:last-child {
+  border-bottom: 0;
+}
+
+.ticket__fila {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--esp-3);
+  align-items: baseline;
+  font-weight: var(--peso-fuerte);
+}
+
+.ticket__cant {
+  color: var(--color-tinta-suave);
+}
+
+.ticket__detalle {
+  display: grid;
+  gap: 0.125rem;
+  padding-left: 2rem;
+  list-style: none;
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+}
+
+.ticket__nota {
+  padding-left: 2rem;
+  font-size: var(--texto-xs);
+  font-style: italic;
+  color: var(--color-tinta-suave);
+}
+
+.ticket__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding-left: 2rem;
+}
+
+/* Dentro del ticket los controles usan la tinta oscura */
+.ticket .cantidad {
+  border-color: color-mix(in srgb, var(--color-tinta) 30%, transparent);
+}
+
+.ticket .cantidad__btn {
+  color: var(--color-tinta);
+}
+
+@media (hover: hover) {
+  .ticket .cantidad__btn:hover {
+    background: color-mix(in srgb, var(--color-tinta) 8%, transparent);
+  }
+}
+
+.ticket__mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  padding: 0 var(--esp-3);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-tinta-suave);
+  transition: color var(--dur-rapida), background-color var(--dur-rapida);
+}
+
+.ticket__mini-btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+@media (hover: hover) {
+  .ticket__mini-btn:hover {
+    color: var(--color-tinta);
+    background: color-mix(in srgb, var(--color-tinta) 8%, transparent);
+  }
+}
+
+.ticket__mini-btn--quitar {
+  margin-left: auto;
+}
+
+.ticket__nota-input {
+  margin-left: 2rem;
+  width: calc(100% - 2rem);
+  min-height: 2.5rem;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid color-mix(in srgb, var(--color-tinta) 30%, transparent);
+  border-radius: var(--radio-sm);
+  background: color-mix(in srgb, #fff 40%, var(--color-papel));
+  color: var(--color-tinta);
+  font-size: 1rem;
+}
+
+.ticket__nota-input:focus {
+  outline: 2px solid var(--color-tinta);
+  outline-offset: 1px;
+}
+
+.ticket .ticket__item :focus-visible {
+  outline-color: var(--color-tinta);
+}
+
+.ticket__totales {
+  display: grid;
+  gap: var(--esp-1);
+  margin-top: var(--esp-2);
+  padding-top: var(--esp-4);
+  border-top: 1.5px dashed color-mix(in srgb, var(--color-tinta) 35%, transparent);
+  font-size: var(--texto-sm);
+}
+
+.ticket__total-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.ticket__total-fila--final {
+  margin-top: var(--esp-2);
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-xl);
+  line-height: 1;
+}
+
+/* Ticket vacío (estado vacío) */
+.ticket--vacio {
+  text-align: center;
+}
+
+.ticket__vacio-titulo {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-2xl);
+  line-height: 1;
+  margin-block: var(--esp-4) var(--esp-2);
+}
+
+.ticket__vacio-texto {
+  font-size: var(--texto-sm);
+  color: var(--color-tinta-suave);
+  margin-bottom: var(--esp-5);
+}
+
+.ticket--vacio .btn {
+  --btn-fondo: var(--color-tinta);
+  --btn-texto: var(--color-papel);
+  --btn-borde: var(--color-tinta);
+}
+
+/* Datos de transferencia / alias */
+.dato-copiable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px dashed var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+}
+
+.dato-copiable__valor {
+  display: block;
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-base);
+  word-break: break-all;
+}
+
+.vuelto {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-md);
+  background: color-mix(in srgb, var(--color-acento) 12%, transparent);
+  font-size: var(--texto-sm);
+}
+
+.vuelto[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   9. BARRA FLOTANTE DE PEDIDO (mobile) Y BOTÓN DE WHATSAPP
+   ========================================================================== */
+.barra-pedido {
+  position: fixed;
+  left: var(--esp-3);
+  right: var(--esp-3);
+  bottom: calc(var(--esp-3) + env(safe-area-inset-bottom));
+  z-index: var(--z-flotante);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: 3.5rem;
+  padding: 0 var(--esp-3) 0 var(--esp-5);
+  border-radius: var(--radio-md);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: var(--peso-fuerte);
+  box-shadow: var(--sombra-ticket);
+  transform: translateY(calc(100% + 2rem));
+  transition: transform var(--dur-lenta) var(--ease-salida), background-color var(--dur-rapida);
+}
+
+.barra-pedido:not(.esta-visible) {
+  visibility: hidden;
+  transition: transform var(--dur-lenta) var(--ease-salida), visibility 0s linear var(--dur-lenta);
+}
+
+.barra-pedido.esta-visible {
+  transform: translateY(0);
+}
+
+.barra-pedido__cant {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin-right: var(--esp-2);
+  padding: 0 0.4rem;
+  border-radius: var(--radio-sm);
+  background: var(--color-sobre-acento);
+  color: var(--color-acento);
+  font-size: var(--texto-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra-pedido__total {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra-pedido__total svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (hover: hover) {
+  .barra-pedido:hover {
+    background: var(--color-acento-hover);
+  }
+}
+
+@media (min-width: 1024px) {
+  .barra-pedido {
+    display: none;
+  }
+}
+
+/* Botón flotante de WhatsApp: discreto, en el color de la marca */
+.wa-flotante {
+  position: fixed;
+  right: var(--esp-4);
+  bottom: calc(var(--esp-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-flotante);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  height: 3.25rem;
+  padding: 0 var(--esp-4) 0 0.875rem;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-pill);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  box-shadow: var(--sombra-md);
+  transition:
+    transform var(--dur-lenta) var(--ease-salida),
+    opacity var(--dur-media),
+    border-color var(--dur-rapida),
+    background-color var(--dur-rapida);
+}
+
+.wa-flotante svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--color-acento);
+}
+
+@media (hover: hover) {
+  .wa-flotante:hover {
+    border-color: var(--color-acento);
+    transform: translateY(-2px);
+  }
+}
+
+/* Cuando aparece la barra de pedido en mobile, el botón de WhatsApp se esconde */
+@media (max-width: 1023px) {
+  .wa-flotante__texto {
+    display: none;
+  }
+
+  .wa-flotante {
+    width: 3.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .wa-flotante.se-oculta {
+    transform: translateY(calc(100% + 2rem));
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   10. TOAST (aviso flotante)
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--alto-header) + var(--esp-3));
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: calc(100% - 2rem);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-md);
+  background: var(--color-texto);
+  color: var(--color-fondo);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  box-shadow: var(--sombra-md);
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--dur-media) var(--ease-salida), opacity var(--dur-media);
+}
+
+.toast svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-acento);
+  flex-shrink: 0;
+}
+
+.toast.esta-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   11. ESTADO DE CARGA (skeleton) Y ESTRELLAS
+   ========================================================================== */
+.skeleton {
+  border-radius: var(--radio-md);
+  background: linear-gradient(
+    100deg,
+    var(--color-superficie) 40%,
+    var(--color-superficie-2) 50%,
+    var(--color-superficie) 60%
+  );
+  background-size: 300% 100%;
+  animation: brillo 1.4s linear infinite;
+}
+
+@keyframes brillo {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.skeleton--fila {
+  height: 6rem;
+  margin-block: var(--esp-3);
+}
+
+/* Las imágenes muestran el fondo de superficie mientras cargan */
+img[loading="lazy"] {
+  background: var(--color-superficie);
+}
+
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--color-acento);
+}
+
+.estrellas svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.estrellas .es-vacia {
+  color: var(--color-linea-fuerte);
+}
+
+/* Bloques que se muestran u ocultan dentro del drawer */
+.drawer__bloque {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.drawer__bloque--chico {
+  gap: var(--esp-3);
+}
+
+.drawer__bloque[hidden] {
+  display: none;
+}
+
+.grupo--plano {
+  padding: 0;
+  border: 0;
+}
+
+.opcion__icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-texto-suave);
+}

@@ -1,0 +1,973 @@
+/* ==========================================================================
+   SECCIONES — una por bloque de la página, en orden de aparición
+   ========================================================================== */
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.seccion {
+  padding-block: var(--esp-seccion);
+}
+
+.seccion__cabecera {
+  display: grid;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-7);
+}
+
+.seccion__bajada {
+  max-width: 34rem;
+  color: var(--color-texto-medio);
+}
+
+/* ==========================================================================
+   1. HERO — el plato estrella
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64svh;
+  z-index: -1;
+  overflow: hidden;
+  /* la foto se funde con el fondo en el borde de abajo (sin corte visible) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+}
+
+.hero__media img {
+  width: 100%;
+  height: 112%;           /* más alta que el contenedor: margen para el parallax */
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Velo para que el texto se lea sobre la foto (es del color del fondo, no un degradé decorativo) */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-fondo) 55%, transparent) 0%, color-mix(in srgb, var(--color-fondo) 0%, transparent) 28%),
+    linear-gradient(to top, var(--color-fondo) 4%, color-mix(in srgb, var(--color-fondo) 0%, transparent) 55%);
+}
+
+.hero__contenido {
+  align-self: end;
+  display: grid;
+  gap: var(--esp-5);
+  padding-top: 44svh;
+  padding-bottom: var(--esp-7);
+}
+
+.hero__titulo {
+  font-size: var(--texto-hero);
+  text-transform: uppercase;
+  line-height: 0.86;
+}
+
+.hero__titulo .acento {
+  color: var(--color-acento);
+}
+
+.hero__bajada {
+  max-width: 30rem;
+  font-size: var(--texto-lg);
+  color: var(--color-texto-medio);
+  line-height: 1.45;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.hero__ctas .btn {
+  flex: 1 1 10rem;
+}
+
+/* Etiqueta de precio con forma de ticket colgado */
+.hero__precio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  justify-self: start;
+  padding: var(--esp-2) var(--esp-4) var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-sm);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  transform: rotate(-2deg);
+}
+
+.hero__precio strong {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-xl);
+  line-height: 1;
+}
+
+.hero__precio-sep {
+  width: 1px;
+  align-self: stretch;
+  border-left: 1.5px dashed color-mix(in srgb, var(--color-tinta) 40%, transparent);
+}
+
+.hero__meta {
+  margin-top: var(--esp-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--color-linea);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+  letter-spacing: 0.04em;
+}
+
+.hero__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.hero__meta-item svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-acento);
+}
+
+@media (min-width: 768px) {
+  .hero__ctas .btn {
+    flex: 0 0 auto;
+  }
+
+  .hero__media {
+    height: 70svh;
+  }
+
+  .hero__contenido {
+    padding-top: 46svh;
+  }
+}
+
+/* Desktop: foto a la derecha a sangre, texto encima a la izquierda (asimétrico) */
+@media (min-width: 1024px) {
+  .hero {
+    min-height: min(100svh, 62rem);
+  }
+
+  .hero__media {
+    inset: 0 0 0 34%;
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero__media::after {
+    background:
+      linear-gradient(to right, var(--color-fondo) 0%, color-mix(in srgb, var(--color-fondo) 65%, transparent) 22%, color-mix(in srgb, var(--color-fondo) 0%, transparent) 55%),
+      linear-gradient(to top, var(--color-fondo) 0%, color-mix(in srgb, var(--color-fondo) 0%, transparent) 30%);
+  }
+
+  .hero__contenido {
+    align-self: center;
+    padding-top: calc(var(--alto-header) + var(--esp-8));
+    padding-bottom: var(--esp-8);
+  }
+
+  .hero__titulo {
+    max-width: 9.5em;
+  }
+}
+
+/* ==========================================================================
+   2. PROMO DEL DÍA — bloque de acento que corta el ritmo oscuro
+   ========================================================================== */
+.promo {
+  padding-block: var(--esp-5);
+}
+
+.promo__caja {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radio-lg);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+.promo__texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--esp-4);
+  align-content: center;
+  padding: var(--esp-6) var(--esp-5);
+}
+
+.promo__dia {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.promo__dia-chip {
+  padding: 0.25rem 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radio-sm);
+}
+
+.promo__titulo {
+  font-size: var(--texto-3xl);
+  text-transform: uppercase;
+}
+
+.promo__desc {
+  max-width: 28rem;
+  font-weight: var(--peso-medio);
+}
+
+.promo__precios {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-4);
+}
+
+.promo__precio {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-2xl);
+  line-height: 1;
+}
+
+.promo__antes {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.7;
+  font-weight: var(--peso-medio);
+}
+
+.promo__ahorro {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radio-sm);
+  background: var(--color-sobre-acento);
+  color: var(--color-acento);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.04em;
+}
+
+.promo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+}
+
+.promo__otras {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  opacity: 0.85;
+}
+
+.promo__media {
+  position: relative;
+  min-height: 15rem;
+}
+
+.promo__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .promo__caja {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .promo__texto {
+    padding: var(--esp-7) var(--esp-6);
+  }
+
+  .promo__media {
+    min-height: 100%;
+  }
+
+  /* corte diagonal entre el texto y la foto */
+  .promo__media img {
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ==========================================================================
+   3. MENÚ — tabs sticky + categorías
+   ========================================================================== */
+.menu {
+  padding-top: var(--esp-seccion);
+}
+
+.menu__cabecera {
+  display: grid;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-6);
+}
+
+@media (min-width: 1024px) {
+  .menu__cabecera {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.menu__titulo {
+  font-size: var(--texto-gigante);
+  text-transform: uppercase;
+  line-height: 0.82;
+}
+
+/* ---------- Tabs pegajosas ---------- */
+.tabs {
+  position: sticky;
+  top: calc(var(--alto-header) - 1px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-fondo) 96%, transparent);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.tabs__lista {
+  position: relative;
+  display: flex;
+  gap: var(--esp-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs__lista::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 3.25rem;
+  padding: 0 var(--esp-4);
+  scroll-snap-align: start;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-suave);
+  white-space: nowrap;
+  transition: color var(--dur-rapida);
+}
+
+.tabs__tab:first-child {
+  padding-left: 0;
+}
+
+.tabs__num {
+  font-size: 0.6875rem;
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .tabs__tab:hover {
+    color: var(--color-texto);
+  }
+}
+
+.tabs__tab[aria-current="true"] {
+  color: var(--color-texto);
+}
+
+/* La barrita naranja que se desliza debajo de la tab activa */
+.tabs__indicador {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--color-acento);
+  transform-origin: left;
+  transition: transform var(--dur-lenta) var(--ease-salida);
+  pointer-events: none;
+}
+
+/* ---------- Cada categoría ---------- */
+.categoria {
+  padding-block: var(--esp-7) var(--esp-6);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.categoria:last-child {
+  border-bottom: 0;
+}
+
+.categoria__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-5);
+  margin-bottom: var(--esp-5);
+}
+
+.categoria__titulo {
+  font-size: var(--texto-3xl);
+  text-transform: uppercase;
+}
+
+.categoria__bajada {
+  max-width: 26rem;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.categoria__cuerpo {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.categoria__lista {
+  display: grid;
+  border-top: 1px solid var(--color-linea);
+}
+
+@media (min-width: 768px) {
+  .categoria__cuerpo {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--esp-6);
+  }
+
+  .categoria__cuerpo > .plato--destacado {
+    grid-column: span 5;
+  }
+
+  .categoria__lista {
+    grid-column: span 7;
+    align-content: start;
+  }
+
+  /* Ritmo: en las categorías pares el destacado va a la derecha */
+  .categoria:nth-child(even) .plato--destacado {
+    order: 2;
+  }
+
+  .categoria:nth-child(even) .categoria__lista {
+    order: 1;
+  }
+
+  /* Categoría sin destacado (ej. bebidas): lista a dos columnas */
+  .categoria__lista--completa {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--esp-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .categoria__cuerpo > .plato--destacado {
+    position: sticky;
+    top: calc(var(--alto-header) + 5rem);
+    align-self: start;
+  }
+}
+
+/* Estado de carga del menú */
+.menu__cargando {
+  padding-block: var(--esp-6);
+}
+
+/* ==========================================================================
+   4. CÓMO PEDIR — 3 pasos con números gigantes
+   ========================================================================== */
+.como {
+  background: var(--color-superficie);
+  border-block: 1px solid var(--color-linea);
+}
+
+.como__titulo {
+  max-width: 12em;
+  text-transform: uppercase;
+}
+
+.como__lista {
+  display: grid;
+  gap: var(--esp-7);
+  counter-reset: paso;
+}
+
+.como__paso {
+  position: relative;
+  display: grid;
+  gap: var(--esp-3);
+  align-content: start;
+}
+
+.como__numero {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-gigante);
+  line-height: 0.8;
+  /* número grande y apagado: marca el ritmo sin competir con el título */
+  color: color-mix(in srgb, var(--color-texto) 16%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.como__paso-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: var(--texto-xl);
+  text-transform: uppercase;
+}
+
+.como__marca {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-acento);
+}
+
+.como__paso-texto {
+  max-width: 22rem;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-medio);
+}
+
+@media (min-width: 768px) {
+  .como__lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--esp-6);
+  }
+
+  /* Los pasos bajan en escalera: rompe la grilla pareja */
+  .como__paso:nth-child(2) {
+    margin-top: var(--esp-8);
+  }
+
+  .como__paso:nth-child(3) {
+    margin-top: calc(var(--esp-8) * 2);
+  }
+
+  .como__paso:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.5rem;
+    left: 55%;
+    right: -10%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--color-linea-fuerte) 0 6px, transparent 6px 12px);
+  }
+}
+
+/* ==========================================================================
+   5. UBICACIÓN Y HORARIOS
+   ========================================================================== */
+.ubicacion__grilla {
+  display: grid;
+  gap: var(--esp-7);
+}
+
+.mapa {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+}
+
+.mapa img,
+.mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 112%;
+  border: 0;
+  object-fit: cover;
+}
+
+.mapa iframe {
+  height: 100%;
+}
+
+.mapa__boton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: var(--esp-5);
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-fondo) 85%, transparent), color-mix(in srgb, var(--color-fondo) 0%, transparent) 60%);
+  text-align: left;
+}
+
+.mapa__boton-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-md);
+  background: var(--color-texto);
+  color: var(--color-fondo);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  transition: transform var(--dur-rapida) var(--ease-salida);
+}
+
+.mapa__boton-texto svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (hover: hover) {
+  .mapa__boton:hover .mapa__boton-texto {
+    transform: translateY(-2px);
+  }
+}
+
+.ubicacion__info {
+  display: grid;
+  gap: var(--esp-6);
+  align-content: start;
+}
+
+.ubicacion__direccion {
+  font-size: var(--texto-2xl);
+  text-transform: uppercase;
+}
+
+.ubicacion__ref {
+  margin-top: var(--esp-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.horarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.horarios caption {
+  text-align: left;
+  margin-bottom: var(--esp-3);
+}
+
+.horarios th,
+.horarios td {
+  padding: var(--esp-3) 0;
+  border-bottom: 1px solid var(--color-linea);
+  text-align: left;
+  font-weight: var(--peso-texto);
+}
+
+.horarios td {
+  text-align: right;
+  color: var(--color-texto-medio);
+}
+
+.horarios tr.es-hoy th,
+.horarios tr.es-hoy td {
+  color: var(--color-texto);
+  font-weight: var(--peso-fuerte);
+}
+
+.horarios tr.es-hoy th::after {
+  content: "hoy";
+  margin-left: var(--esp-2);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radio-sm);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.horarios .es-cerrado {
+  color: var(--color-texto-suave);
+}
+
+.ubicacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+@media (min-width: 1024px) {
+  .ubicacion__grilla {
+    grid-template-columns: 1.25fr 1fr;
+    gap: var(--esp-8);
+    align-items: start;
+  }
+
+  .mapa {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* ==========================================================================
+   6. RESEÑAS — grilla asimétrica
+   ========================================================================== */
+.resenas__cabecera {
+  display: grid;
+  gap: var(--esp-5);
+  margin-bottom: var(--esp-7);
+}
+
+.puntaje {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-4);
+}
+
+.puntaje__numero {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-gigante);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.puntaje__detalle {
+  display: grid;
+  gap: var(--esp-1);
+  padding-bottom: var(--esp-2);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.resenas__grilla {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.resena {
+  display: grid;
+  gap: var(--esp-4);
+  align-content: space-between;
+  padding: var(--esp-5);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-lg);
+}
+
+.resena__texto {
+  font-size: var(--texto-base);
+  line-height: 1.5;
+}
+
+.resena__autor {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: var(--texto-sm);
+}
+
+.resena__inicial {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-superficie-2);
+  font-weight: var(--peso-fuerte);
+}
+
+.resena__meta {
+  display: block;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* La primera reseña es la grande, con tipografía display */
+.resena--grande {
+  background: var(--color-superficie);
+  border-color: transparent;
+}
+
+.resena--grande .resena__texto {
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: var(--texto-2xl);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.resena--grande .resena__texto::before {
+  content: "“";
+  display: block;
+  height: 0.5em;
+  color: var(--color-acento);
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .resenas__cabecera {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .resenas__grilla {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .resena {
+    grid-column: span 3;
+  }
+
+  .resena--grande {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .resenas__grilla {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: dense;
+  }
+
+  .resena {
+    grid-column: span 4;
+  }
+
+  .resena--grande {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+
+  .resena--grande ~ .resena {
+    grid-column: span 5;
+  }
+
+  .resena--grande ~ .resena ~ .resena ~ .resena {
+    grid-column: span 12;
+  }
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.footer {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--esp-8);
+  padding-bottom: calc(var(--esp-9) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linea);
+  overflow: hidden;
+}
+
+.footer__grilla {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.footer__titulo {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  line-height: 1.4;
+}
+
+.footer__lista {
+  display: grid;
+  gap: var(--esp-2);
+  font-size: var(--texto-sm);
+}
+
+.footer__redes {
+  display: flex;
+  gap: var(--esp-2);
+}
+
+/* El nombre del local gigante al pie: firma visual del sitio */
+.footer__firma {
+  margin-top: var(--esp-8);
+  font-family: var(--fuente-display);
+  font-weight: var(--peso-display);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: clamp(5rem, 1rem + 22vw, 20rem);
+  line-height: 0.75;
+  text-transform: uppercase;
+  color: var(--color-superficie-2);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--color-linea);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.footer__horario {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--esp-2);
+}
+
+.footer__horario-dia {
+  color: var(--color-texto-suave);
+}
+
+@media (min-width: 768px) {
+  .footer__grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__grilla {
+    grid-template-columns: 1.3fr 0.9fr 0.9fr 1.5fr;
+  }
+}

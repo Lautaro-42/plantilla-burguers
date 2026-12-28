@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ===================================================================
+       SEO y vista previa al compartir (WhatsApp, Instagram, Facebook).
+       IMPORTANTE: WhatsApp no ejecuta JavaScript, por eso estos datos
+       van escritos acá y NO salen de config.js. Cambialos por cada cliente.
+       =================================================================== -->
+  <title>Humo Burgers · Smash burgers con delivery en Mar del Plata</title>
+  <meta name="description" content="Hamburguesas smash a la plancha, papas cortadas a mano y lomitos. Pedí por WhatsApp con delivery en Mar del Plata o retirá por Av. Constitución 5240.">
+  <meta name="theme-color" content="#15120f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Humo Burgers">
+  <meta property="og:title" content="Humo Burgers · Pedí por WhatsApp">
+  <meta property="og:description" content="Smash burgers a la plancha, delivery en Mar del Plata. Armá tu pedido y mandalo en un toque.">
+  <!-- Imagen de 1200 × 630 px. En producción conviene una propia: https://tudominio.com/img/og.jpg -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&h=630&q=75">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Conexiones tempranas: el navegador "saluda" a estos servidores antes de necesitarlos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Tipografías: 2 familias variables, con display=swap (el texto se ve aunque la fuente tarde) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+
+  <!-- Estilos, en orden: variables → base → componentes → secciones -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Animaciones (GSAP). Con defer no frenan la carga de la página -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Nuestro código. type="module" ya se comporta como defer -->
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#menu">Saltar a la carta</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="header" data-header>
+    <div class="header__inner contenedor">
+      <a class="header__logo" href="#inicio" data-logo aria-label="Ir al inicio"></a>
+
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul class="nav__lista" role="list">
+          <li><a class="nav__link" href="#menu" data-num="01">La carta</a></li>
+          <li><a class="nav__link" href="#promo" data-num="02">Promo del día</a></li>
+          <li><a class="nav__link" href="#como-pedir" data-num="03">Cómo pedir</a></li>
+          <li><a class="nav__link" href="#ubicacion" data-num="04">Dónde estamos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <span class="estado" data-estado role="status">
+          <span class="estado__punto" aria-hidden="true"></span>
+          <span class="estado__texto">Horarios</span>
+        </span>
+        <button class="btn-icono header__carrito" type="button" data-abrir-carrito aria-label="Ver tu pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="contador" data-contador aria-hidden="true">0</span>
+        </button>
+        <button class="btn-icono btn-nav" type="button" data-toggle-nav aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+          <span class="btn-nav__lineas" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-velo" data-nav-velo aria-hidden="true"></div>
+
+  <main id="contenido">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="inicio" data-render="hero" aria-label="Plato de la casa"></section>
+
+    <!-- ============================ PROMO DEL DÍA ============================ -->
+    <section class="promo" id="promo" data-render="promo" aria-labelledby="promo-titulo">
+      <div class="contenedor"></div>
+    </section>
+
+    <!-- ============================ MENÚ ============================ -->
+    <section class="menu" id="menu" aria-labelledby="menu-titulo">
+      <div class="contenedor">
+        <header class="menu__cabecera">
+          <div>
+            <p class="sobretitulo">Todo se hace en el momento</p>
+            <h2 class="menu__titulo" id="menu-titulo" style="margin-top: var(--esp-4)">La carta</h2>
+          </div>
+          <p class="seccion__bajada">Tocá un plato para elegir extras y dejar una nota. Los precios son finales, en pesos.</p>
+        </header>
+      </div>
+
+      <!-- Tabs pegajosas: se quedan arriba mientras recorrés la carta -->
+      <nav class="tabs" aria-label="Categorías de la carta" data-render="tabs"></nav>
+
+      <div class="contenedor" data-render="categorias">
+        <!-- Estado de carga: se ve solo un instante, hasta que JavaScript dibuja la carta -->
+        <div class="menu__cargando" aria-hidden="true">
+          <div class="skeleton skeleton--fila"></div>
+          <div class="skeleton skeleton--fila"></div>
+          <div class="skeleton skeleton--fila"></div>
+        </div>
+        <noscript>
+          <p style="padding-block: 2rem">Para ver la carta y pedir, activá JavaScript en tu navegador o escribinos por WhatsApp.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============================ CÓMO PEDIR ============================ -->
+    <section class="seccion como" id="como-pedir" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="sobretitulo">Sin apps ni registros</p>
+          <h2 class="como__titulo" id="como-titulo" data-revelar="titulo">Pedir es más fácil que elegir</h2>
+        </header>
+        <ol class="como__lista" role="list" data-render="pasos"></ol>
+      </div>
+    </section>
+
+    <!-- ============================ UBICACIÓN Y HORARIOS ============================ -->
+    <section class="seccion ubicacion" id="ubicacion" aria-label="Ubicación y horarios">
+      <div class="contenedor ubicacion__grilla" data-render="ubicacion"></div>
+    </section>
+
+    <!-- ============================ RESEÑAS ============================ -->
+    <section class="seccion resenas" id="resenas" data-render="resenas" aria-labelledby="resenas-titulo" style="padding-top: 0">
+      <div class="contenedor"></div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer" data-render="footer"></footer>
+
+  <!-- ============================ FLOTANTES ============================ -->
+  <!-- Barra de pedido (solo mobile, aparece cuando hay algo en el carrito) -->
+  <button class="barra-pedido" type="button" data-barra-pedido data-abrir-carrito aria-hidden="true" tabindex="-1">
+    <span><span class="barra-pedido__cant" data-barra-cant>0</span>Ver tu pedido</span>
+    <span class="barra-pedido__total"><span data-barra-total>$ 0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </span>
+  </button>
+
+  <!-- Botón de WhatsApp para consultas -->
+  <a class="wa-flotante" href="#" target="_blank" rel="noopener" data-wa-flotante data-wa-consulta aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.5"/></svg>
+    <span class="wa-flotante__texto">¿Consultas? WhatsApp</span>
+  </a>
+
+  <!-- Aviso flotante -->
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <!-- ============================ MODAL DE PLATO ============================ -->
+  <!-- Se llena desde main.js → abrirPlato() -->
+  <dialog class="dialogo modal-plato" data-modal-plato></dialog>
+
+  <!-- ============================ DRAWER DEL PEDIDO ============================ -->
+  <dialog class="dialogo drawer" data-drawer aria-labelledby="drawer-titulo">
+    <div class="dialogo__panel">
+      <div class="dialogo__cabecera">
+        <h2 class="dialogo__titulo-chico" id="drawer-titulo">Tu pedido</h2>
+        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar el pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <ol class="pasos-pedido" role="list" data-pasos-indicador aria-label="Pasos del pedido">
+        <li class="pasos-pedido__item" data-paso-ind="1">1 · Comanda</li>
+        <li class="pasos-pedido__item" data-paso-ind="2">2 · Entrega</li>
+        <li class="pasos-pedido__item" data-paso-ind="3">3 · Pago</li>
+      </ol>
+
+      <div class="dialogo__cuerpo">
+        <section class="drawer__paso" data-paso="1" aria-label="Tu comanda">
+          <div data-ticket></div>
+        </section>
+
+        <form class="drawer__paso" data-paso="2" data-form-entrega hidden novalidate aria-label="Datos de entrega"></form>
+
+        <form class="drawer__paso" data-paso="3" data-form-pago hidden novalidate aria-label="Forma de pago"></form>
+
+        <!-- Paso final: después de abrir WhatsApp -->
+        <section class="drawer__paso" data-paso="4" hidden aria-label="Pedido enviado">
+          <div class="ticket ticket--vacio">
+            <p class="ticket__meta">Comanda enviada</p>
+            <p class="ticket__vacio-titulo">Tu pedido salió para la cocina</p>
+            <p class="ticket__vacio-texto">Se abrió WhatsApp con todo el detalle. Solo falta que toques "enviar" ahí. Te confirmamos por el mismo chat.</p>
+            <div style="display: grid; gap: var(--esp-3)">
+              <a class="btn" href="#" target="_blank" rel="noopener" data-reintentar-wa>No se abrió WhatsApp, probar de nuevo</a>
+              <button class="btn" type="button" data-vaciar>Ya lo mandé, empezar otro pedido</button>
+              <button class="btn" type="button" data-volver style="--btn-borde: transparent">Volver y editar</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dialogo__pie" data-drawer-pie>
+        <p class="drawer__aviso" data-aviso hidden></p>
+        <div class="drawer__resumen-total">
+          <span data-pie-etiqueta>Subtotal</span>
+          <strong class="precio" data-pie-total>$ 0</strong>
+        </div>
+        <div class="drawer__pie-fila">
+          <button class="btn drawer__volver" type="button" data-volver hidden aria-label="Volver al paso anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </button>
+          <button class="btn btn--acento" type="button" data-avanzar>Continuar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
